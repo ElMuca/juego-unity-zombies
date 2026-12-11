@@ -21,16 +21,33 @@ public class EnemigoIA : MonoBehaviour
     private float tiempoSiguienteAtaque = 0f;
     private bool atacando = false;
 
-    void Start()
+    void Awake()
     {
-        GameObject obj = GameObject.FindGameObjectWithTag("Player");
-        if (obj != null) jugador = obj.transform;
-
         animator = GetComponent<Animator>();
         vida = GetComponent<EnemigoVida>();
         rb = GetComponent<Rigidbody>();
-
         animator.applyRootMotion = false;
+    }
+
+    public void Restablecer()
+    {
+        StopAllCoroutines();
+        atacando = false;
+        tiempoSiguienteAtaque = 0f;
+        GameObject obj = GameObject.FindGameObjectWithTag("Player");
+        jugador = obj != null ? obj.transform : null;
+        SetVelocidad(0f);
+    }
+
+    void OnEnable()
+    {
+        Restablecer();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        atacando = false;
     }
 
     void Update()

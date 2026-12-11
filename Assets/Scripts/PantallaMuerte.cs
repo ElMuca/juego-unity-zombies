@@ -3,8 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class PantallaMuerte : MonoBehaviour
 {
+    [SerializeField] private VidaJugador jugador;
     private static bool visible = false;
     private static Texture2D fondo;
+    public static bool Visible => visible;
 
     public static void Mostrar()
     {
@@ -24,6 +26,7 @@ public class PantallaMuerte : MonoBehaviour
     void OnDestroy()
     {
         visible = false;
+        if (fondo != null) Destroy(fondo);
     }
 
     void OnGUI()
@@ -40,6 +43,15 @@ public class PantallaMuerte : MonoBehaviour
         };
         estiloTitulo.normal.textColor = Color.red;
         GUI.Label(new Rect(0, Screen.height / 2 - 120, Screen.width, 100), "HAS MUERTO", estiloTitulo);
+
+        GUIStyle estiloResumen = new GUIStyle(GUI.skin.label)
+        {
+            fontSize = 24,
+            alignment = TextAnchor.MiddleCenter
+        };
+        estiloResumen.normal.textColor = Color.white;
+        GUI.Label(new Rect(0, Screen.height / 2 - 40, Screen.width, 35),
+            "Tiempo de supervivencia: " + jugador.TiempoSupervivencia, estiloResumen);
 
         Rect botonRect = new Rect(Screen.width / 2 - 100, Screen.height / 2, 200, 50);
         if (GUI.Button(botonRect, "Reintentar"))

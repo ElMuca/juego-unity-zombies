@@ -6,10 +6,22 @@ public class VidaJugador : MonoBehaviour
 
     private int vidaActual;
     private bool muerto = false;
+    private double inicioPartida;
+    private double tiempoFinal;
+
+    public string TiempoSupervivencia
+    {
+        get
+        {
+            int segundos = (int)(muerto ? tiempoFinal : Time.timeAsDouble - inicioPartida);
+            return (segundos / 60).ToString("00") + ":" + (segundos % 60).ToString("00");
+        }
+    }
 
     void Awake()
     {
         vidaActual = vidaMaxima;
+        inicioPartida = Time.timeAsDouble;
     }
 
     void OnGUI()
@@ -17,6 +29,7 @@ public class VidaJugador : MonoBehaviour
         // Barra de vida (se oculta al morir para que no tape la pantalla de muerte)
         if (muerto) return;
         GUI.Box(new Rect(20, 20, 200, 25), "Vida: " + vidaActual + " / " + vidaMaxima);
+        GUI.Box(new Rect(20, 50, 200, 25), "Tiempo: " + TiempoSupervivencia);
     }
 
     public void RecibirDanio(int cantidad)
@@ -33,6 +46,7 @@ public class VidaJugador : MonoBehaviour
 
     private void Morir()
     {
+        tiempoFinal = Time.timeAsDouble - inicioPartida;
         muerto = true;
 
         // Apagar movimiento, cámara y disparo del controlador (solo hijos, no este script)

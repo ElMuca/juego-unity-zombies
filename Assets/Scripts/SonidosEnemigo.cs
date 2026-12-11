@@ -24,6 +24,11 @@ public class SonidosEnemigo : MonoBehaviour
         audioSource.spatialBlend = 1f; // Sonido 3D: se oye más cerca del enemigo
     }
 
+    void OnDisable()
+    {
+        if (audioSource != null) audioSource.Stop();
+    }
+
     // Estas funciones se llaman desde los Animation Events
     public void SonarPaso()    { Reproducir(sonidoPaso); }
     public void SonarAtaque()  { Reproducir(sonidoAtaque); }
